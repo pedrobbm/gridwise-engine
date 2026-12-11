@@ -1,0 +1,120 @@
+house_id: house_default
+
+solar:
+  peak_kw: 4.0
+  rise_h: 7.0
+  set_h: 19.0
+  cloud_cover: 0.20
+  peak_hour: 13.0
+  timezone: Europe/Lisbon
+
+grid:
+  baseload_kw: 0.4
+  max_import_kw: 15.0
+  max_export_kw: 5.0
+
+battery:
+  capacity_kwh: 10.0
+  max_charge_kw: 3.0
+  max_discharge_kw: 3.0
+  round_trip_efficiency: 0.92
+  min_soc: 0.10
+  max_soc: 0.95
+  cost_per_kwh_throughput: 0.05
+  initial_soc: 0.30
+
+thermal:
+  mass_kwh_per_c: 8.0
+  tau_hr: 6.0
+
+devices:
+  - id: "1"
+    name: Tesla Wall Connector
+    device_type: EV_CHARGER
+    nominal_power_kw: 7.4
+    availability_windows:
+      - {from_h: 18.0, to_h: 7.0}   # home overnight, crosses midnight
+    deadline_h: 7.0
+    specs:
+      battery_capacity_kwh: 75.0
+      initial_soc: 0.42
+      target_soc: 0.80
+    baseline:
+      start_h: 18.0
+      duration_h: 4.05
+      power_kw: 7.4
+
+  - id: "2"
+    name: Daikin Heat Pump
+    device_type: HEAT_PUMP
+    nominal_power_kw: 1.8
+    availability_windows:
+      - {from_h: 6.0, to_h: 23.0}
+    deadline_h: 8.0
+    specs:
+      indoor_temp_c: 19.5
+      target_temp_c: 21.0
+      outdoor_temp_c: 8.0
+    baseline:
+      start_h: 7.0
+      duration_h: 7.0
+      power_kw: 1.8
+
+  - id: "3"
+    name: Smart Water Heater
+    device_type: WATER_HEATER
+    nominal_power_kw: 2.0
+    availability_windows:
+      - {from_h: 5.0, to_h: 8.0}
+      - {from_h: 20.0, to_h: 23.0}
+    deadline_h: 6.5
+    specs:
+      capacity_litres: 150
+      initial_temp_c: 58.0
+      target_temp_c: 65.0
+    baseline:
+      start_h: 6.0
+      duration_h: 1.5
+      power_kw: 2.0
+
+  - id: "4"
+    name: Washing Machine
+    device_type: WASHING_MACHINE
+    nominal_power_kw: 2.2
+    availability_windows:
+      - {from_h: 8.0, to_h: 20.0}
+    deadline_h: 20.0
+    specs:
+      cycle_duration_h: 1.5
+    baseline:
+      start_h: 10.0
+      duration_h: 1.5
+      power_kw: 2.2
+
+  - id: "6"
+    name: Dishwasher
+    device_type: DISHWASHER
+    nominal_power_kw: 1.8
+    availability_windows:
+      - {from_h: 19.0, to_h: 23.0}
+    deadline_h: 23.0
+    specs:
+      cycle_duration_h: 1.5
+    baseline:
+      start_h: 20.0
+      duration_h: 1.5
+      power_kw: 1.8
+
+  - id: "7"
+    name: Dryer
+    device_type: DRYER
+    nominal_power_kw: 2.5
+    availability_windows:
+      - {from_h: 20.0, to_h: 23.0}
+    deadline_h: 23.0
+    specs:
+      cycle_duration_h: 1.0
+    baseline:
+      start_h: 20.5
+      duration_h: 1.0
+      power_kw: 2.5
